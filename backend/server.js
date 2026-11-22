@@ -5,13 +5,25 @@ const cookieParser = require('cookie-parser');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
-// Validasi konfigurasi environment variables tanpa mencetak nilai sensitif
+// Validasi konfigurasi environment variables tanpa mencetak nilai sensitif (US-19)
 function validateEnvConfig() {
-  if (!process.env.FONNTE_TOKEN || !process.env.FONNTE_TOKEN.trim()) {
-    console.warn('⚠️ [Konfigurasi Environment] FONNTE_TOKEN belum dikonfigurasi di file .env.');
-    console.warn('ℹ️ Fitur notifikasi WhatsApp tidak akan berjalan. Cek backend/.env.example sebagai panduan.');
+  const has = (key) => {
+    const v = process.env[key];
+    return Boolean(v && v.trim() && !v.startsWith('your_'));
+  };
+
+  if (has('FONNTE_TOKEN')) {
+    console.log('✅ [Konfigurasi] FONNTE_TOKEN terbaca.');
   } else {
-    console.log('✅ [Konfigurasi Environment] Kredensial WhatsApp API (FONNTE_TOKEN) terbaca.');
+    console.warn('⚠️ [Konfigurasi] FONNTE_TOKEN belum diatur di backend/.env. Notifikasi WhatsApp tidak akan berjalan.');
+  }
+
+  const smtpMissing = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS'].filter((k) => !has(k));
+  if (smtpMissing.length === 0) {
+    console.log('✅ [Konfigurasi] Kredensial SMTP terbaca.');
+  } else {
+    // Hanya nama variabel yang dicetak, bukan nilainya
+    console.warn(`⚠️ [Konfigurasi] ${smtpMissing.join(', ')} belum diatur. Notifikasi email tidak akan berjalan.`);
   }
 }
 
