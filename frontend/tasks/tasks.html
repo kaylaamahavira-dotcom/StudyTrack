@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Daftar Tugas - StudyTrack</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="tasks.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="side"></aside>
+      <main>
+        <div
+          id="top"
+          data-title="Daftar Tugas"
+          data-sub="Kelola tugas kuliah, tandai selesai, dan atur prioritas"
+        ></div>
+        <section class="cards">
+          <div class="card">
+            <i data-ic="list"></i>
+            <b>Total Tugas</b>
+            <h3 id="tTotal">0</h3>
+            <small>Semua tugas yang tercatat</small>
+          </div>
+          <div class="card">
+            <i data-ic="clock"></i>
+            <b>Tugas Aktif</b>
+            <h3 id="tOpen">0</h3>
+            <small>Menunggu diselesaikan</small>
+          </div>
+          <div class="card">
+            <i data-ic="check"></i>
+            <b>Selesai</b>
+            <h3 id="tDone">0</h3>
+            <small>Tugas telah diselesaikan</small>
+          </div>
+          <div class="card">
+            <i data-ic="alarm"></i>
+            <b>Terlambat</b>
+            <h3 id="tLate">0</h3>
+            <small>Melewati tanggal deadline</small>
+          </div>
+        </section>
+        <section class="toolbar">
+          <div class="pills" id="filters">
+            <button data-f="all" class="on">Semua</button>
+            <button data-f="open">Belum Selesai</button>
+            <button data-f="done">Selesai</button>
+            <button data-f="Tinggi">Prioritas Tinggi</button>
+          </div>
+          <input class="search" id="q" placeholder="Cari nama atau matakuliah..." />
+          <button class="btn" id="newBtn">+ Tambah Tugas</button>
+        </section>
+        <section class="tk-layout" id="layout">
+          <div id="list"></div>
+          <form class="panel formp" id="editForm">
+            <div class="row">
+              <h2 id="fTitle">Edit Tugas</h2>
+              <button type="button" class="btn sm ghost" id="fClose">Tutup</button>
+            </div>
+            <label>
+              Nama Tugas
+              <input name="n" required />
+            </label>
+            <label>
+              Mata Kuliah
+              <input name="c" required />
+            </label>
+            <div class="row2">
+              <label>
+                Deadline
+                <input name="d" type="date" required />
+              </label>
+              <label>
+                Prioritas
+                <input name="p" readonly style="background:#e9eef2;cursor:not-allowed;font-weight:600;color:#2e4057" />
+              </label>
+            </div>
+            <label>
+              Catatan
+              <textarea name="m" rows="3"></textarea>
+            </label>
+            <button class="btn" style="margin-top:6px">Simpan Perubahan</button>
+          </form>
+        </section>
+        <div class="modal" id="modal" hidden>
+          <form id="newForm">
+            <h1>Tambah Tugas</h1>
+            <label>
+              Nama Tugas
+              <input name="n" placeholder="Contoh: Makalah Pancasila" required />
+            </label>
+            <label>
+              Mata Kuliah
+              <input name="c" placeholder="Contoh: MPK" required />
+            </label>
+            <div class="row2">
+              <label>
+                Deadline
+                <input name="d" type="date" required />
+              </label>
+              <label>
+                Prioritas
+                <input name="p" readonly style="background:#e9eef2;cursor:not-allowed;font-weight:600;color:#2e4057" value="Tinggi" />
+              </label>
+            </div>
+            <label>
+              Catatan
+              <textarea name="m" rows="3" placeholder="Opsional"></textarea>
+            </label>
+            <div class="row" style="margin-top:10px">
+              <button type="button" class="btn ghost" id="modalClose">Batal</button>
+              <button class="btn">Tambah Tugas</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="tasks.js"></script>
+  </body>
+</html>

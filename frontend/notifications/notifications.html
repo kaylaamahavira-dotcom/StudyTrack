@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Notifikasi - StudyTrack</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="notifications.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="side"></aside>
+      <main>
+        <div
+          id="top"
+          data-title="Notifikasi"
+          data-sub="Masukan email atau nomor telepon anda untuk mendapatkan notifikasi ketika deadline tugas H-7, H-3 dan H-1 pengumpulan"
+        ></div>
+        <section class="two">
+          <div class="panel">
+            <h2>Pengaturan Channel</h2>
+            <div class="chan">
+              <i data-ic="mail"></i>
+              <div>
+                <b>Email</b>
+                <p>Notifikasi akan langsung dikirim ke alamat email kamu</p>
+              </div>
+              <label class="sw">
+                <input type="checkbox" id="onMail" />
+                <span></span>
+              </label>
+            </div>
+            <input id="mail" type="email" placeholder="Email" />
+            <div class="chan">
+              <i data-ic="chat"></i>
+              <div>
+                <b>WhatsApp</b>
+                <p>Notifikasi akan langsung dikirim ke nomor handphone kamu</p>
+              </div>
+              <label class="sw">
+                <input type="checkbox" id="onWa" />
+                <span></span>
+              </label>
+            </div>
+            <input id="wa" type="tel" inputmode="numeric" maxlength="15" placeholder="Nomor Telepon (angka saja, contoh: 081234567890)" />
+            <b>Waktu Pengingat</b>
+            <label class="ck">
+              <input type="checkbox" class="rem" value="7" />
+              H-7
+            </label>
+            <label class="ck">
+              <input type="checkbox" class="rem" value="3" />
+              H-3
+            </label>
+            <label class="ck">
+              <input type="checkbox" class="rem" value="1" />
+              H-1
+            </label>
+            <button class="btn" id="save">Simpan Pengaturan</button>
+          </div>
+          <div class="panel">
+            <h2>Log Notifikasi</h2>
+            <p>
+              Simulasi pengiriman berdasarkan tugas yang deadline-nya jatuh pada H-7, H-3 atau H-1
+              dari hari ini.
+            </p>
+            <div class="inner" id="log"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="notifications.js"></script>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+/* ==========================================================================
+   StudyTrack - Fitur Admin Kelola Pengguna (fitur/admin-pengguna/admin-pengguna.css)
+   Khusus fitur Kelola Pengguna: Panel, Search, Tabel Pengguna, Role Chip,
+   dan Tombol Aksi (Reset Password, Role, Hapus).
+   ========================================================================== */
+
+.panel {
+  background: #c7d9e5;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #2e4057;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search {
+  width: 220px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #dcd6cf;
+  background: #fff;
+  font-size: 13px;
+}
+
+.search:focus {
+  outline: 2px solid #5a7d94;
+}
+
+/* --- Tabel Pengguna --- */
+.tblwrap {
+  overflow-x: auto;
+  background: #f4efea;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #dcd6cf;
+  white-space: nowrap;
+}
+
+th {
+  font-size: 12px;
+  color: #3d5568;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Identitas Pengguna (.u) */
+.u {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.u b {
+  color: #111;
+  font-size: 13px;
+}
+
+.u small {
+  display: block;
+  color: #3d5568;
+  font-size: 11px;
+}
+
+/* Badge Role */
+.role {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: #c7d9e5;
+  color: #2e4057;
+}
+
+.role.admin {
+  background: #2e4057;
+  color: #fff;
+}
+
+/* Tombol Aksi */
+.acts {
+  display: flex;
+  gap: 6px;
+}
+
+.acts button {
+  border: 0;
+  background: #c7d9e5;
+  color: #2e4057;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.acts button:hover {
+  background: #5a7d94;
+  color: #fff;
+}
+
+.acts .del {
+  color: #c0392b;
+}
+
+.acts .del:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search {
+    width: 100%;
+  }
+}

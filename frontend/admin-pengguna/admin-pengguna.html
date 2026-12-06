@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Kelola Pengguna - StudyTrack</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="admin-pengguna.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="side"></aside>
+      <main>
+        <div
+          id="top"
+          data-title="Kelola Pengguna"
+          data-sub="Reset password, atur role, dan hapus akun pengguna"
+        ></div>
+        <section class="panel">
+          <div class="row">
+            <h2>Daftar Pengguna</h2>
+            <input id="q" class="search" placeholder="Cari pengguna..." />
+          </div>
+          <div class="tblwrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pengguna</th>
+                  <th>Role</th>
+                  <th>Tugas</th>
+                  <th>Selesai</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="admin-pengguna.js"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Kalender - StudyTrack</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="calendar.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="side"></aside>
+      <main>
+        <div
+          id="top"
+          data-title="Kalender"
+          data-sub="Seluruh daftar tugas anda akan muncul berdasarkan bulan"
+        ></div>
+        <section class="two cal">
+          <div class="panel">
+            <div class="row">
+              <button class="btn sm" id="prev">←</button>
+              <h2 id="month"></h2>
+              <button class="btn sm" id="next">→</button>
+            </div>
+            <div class="grid" id="grid"></div>
+          </div>
+          <div class="panel side">
+            <h2 id="dayTitle"></h2>
+            <div id="dayList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="calendar.js"></script>
+  </body>
+</html>

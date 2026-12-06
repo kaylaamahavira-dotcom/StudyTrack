@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Dashboard Admin - StudyTrack</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="side"></aside>
+      <main>
+        <div
+          id="top"
+          data-title="Dashboard Admin"
+          data-sub="Pantau seluruh pengguna dan aktivitas belajar di StudyTrack"
+        ></div>
+        <section class="cards">
+          <div class="card">
+            <i data-ic="users"></i>
+            <b>Total Pengguna</b>
+            <h3 id="aUsers">0</h3>
+            <small id="aAdmins"></small>
+          </div>
+          <div class="card">
+            <i data-ic="file"></i>
+            <b>Total Tugas</b>
+            <h3 id="aTasks">0</h3>
+            <small id="aOpen"></small>
+          </div>
+          <div class="card">
+            <i data-ic="check"></i>
+            <b>Tingkat Penyelesaian</b>
+            <h3 id="aRate">0%</h3>
+            <div class="bar"><span id="aBar"></span></div>
+          </div>
+          <div class="card">
+            <i data-ic="alarm"></i>
+            <b>Total Jam Belajar</b>
+            <h3 id="aHours">0 jam</h3>
+            <small>Dari rencana harian semua pengguna</small>
+          </div>
+        </section>
+        <section class="two eq">
+          <div class="panel">
+            <h2>Distribusi Prioritas</h2>
+            <div id="prio"></div>
+          </div>
+          <div class="panel">
+            <h2>Pengguna Paling Produktif</h2>
+            <div id="top3"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

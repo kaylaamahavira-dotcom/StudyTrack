@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Riwayat Notifikasi - StudyTrack</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="admin-notifikasi.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="side"></aside>
+      <main>
+        <div
+          id="top"
+          data-title="Riwayat Notifikasi"
+          data-sub="Pantau pengingat deadline yang berhasil, tertunda, dan tidak terkirim"
+        ></div>
+        <section class="cards">
+          <div class="card">
+            <i data-ic="file"></i>
+            <b>Total Notifikasi</b>
+            <h3 id="nAll">0</h3>
+            <small>Semua pengingat H-7, H-3, H-1</small>
+          </div>
+          <div class="card">
+            <i data-ic="check"></i>
+            <b>Berhasil</b>
+            <h3 id="nOk">0</h3>
+            <small>Sudah terkirim ke pengguna</small>
+          </div>
+          <div class="card">
+            <i data-ic="clock"></i>
+            <b>Tertunda</b>
+            <h3 id="nWait">0</h3>
+            <small>Menunggu jadwal kirim</small>
+          </div>
+          <div class="card">
+            <i data-ic="alarm"></i>
+            <b>Tidak Terkirim</b>
+            <h3 id="nFail">0</h3>
+            <small>Tujuan kosong atau tidak valid</small>
+          </div>
+        </section>
+        <section class="panel test-panel">
+          <div class="row">
+            <div>
+              <h2>Uji Coba Kirim Notifikasi (WhatsApp)</h2>
+              <p style="margin:4px 0 0;font-size:13px;color:#3d5568;">
+                Kirim pesan langsung ke nomor WhatsApp untuk mengetes integrasi Fonnte API secara instan.
+              </p>
+            </div>
+            <button class="btn btn-secondary" id="btnSendPending">
+              ⚡ Proses Antrean Tertunda
+            </button>
+          </div>
+          <form id="formTestWa" class="test-form">
+            <div class="test-form-row">
+              <input id="testPhone" type="text" placeholder="Nomor WhatsApp (misal: 08123456789)" required />
+              <input id="testMsg" type="text" placeholder="Isi pesan percobaan..." value="Halo! Ini pesan uji coba pengingat dari StudyTrack via Fonnte API." required />
+              <button type="submit" class="btn" id="btnTestSubmit">Kirim Pesan Uji Coba</button>
+            </div>
+            <div id="testResult" class="test-result" style="display:none;"></div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="row">
+            <h2>Log Pengiriman</h2>
+            <input id="q" class="search" placeholder="Cari pengguna atau tugas..." />
+          </div>
+          <div class="pills" id="filters">
+            <button data-f="" class="on">Semua</button>
+            <button data-f="Berhasil">Berhasil</button>
+            <button data-f="Tertunda">Tertunda</button>
+            <button data-f="Tidak Terkirim">Tidak Terkirim</button>
+          </div>
+          <div class="tblwrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jadwal kirim</th>
+                  <th>Pengguna</th>
+                  <th>Channel</th>
+                  <th>Tugas</th>
+                  <th>Pengingat</th>
+                  <th>Status</th>
+                  <th>Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="admin-notifikasi.js"></script>
+  </body>
+</html>

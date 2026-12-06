@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Dashboard - StudyTrack</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="side"></aside>
+      <main>
+        <div
+          id="top"
+          data-title="Selamat Datang"
+          data-sub="Prioritaskan tugas belajar anda dengan efisien"
+        ></div>
+        <section class="cards">
+          <div class="card">
+            <i data-ic="clock"></i>
+            <b>Tugas Aktif</b>
+            <h3 id="sActive">0</h3>
+            <small>Perlu segera diselesaikan</small>
+          </div>
+          <div class="card">
+            <i data-ic="alarm"></i>
+            <b>Deadline Terdekat</b>
+            <h3 id="sNext">-</h3>
+            <small id="sNextSub">Tidak ada tugas</small>
+          </div>
+          <div class="card">
+            <i data-ic="check"></i>
+            <b>Tugas Selesai</b>
+            <h3 id="sProg">0%</h3>
+            <div class="bar"><span id="sBar"></span></div>
+          </div>
+          <div class="card">
+            <i data-ic="flame"></i>
+            <b>Target Belajar</b>
+            <h3 id="sStudy">0 jam</h3>
+            <small id="sStudySub">Selesai dari rencana harian</small>
+          </div>
+        </section>
+        <section class="two">
+          <div class="panel">
+            <div class="row">
+              <h2>Prioritas Hari Ini</h2>
+              <a href="../tasks/tasks.html">Lihat Semua →</a>
+            </div>
+            <p>Prioritas daftar tugas yang harus diprioritaskan</p>
+            <div class="pills" id="filters">
+              <button data-f="all" class="on">Semua</button>
+              <button data-f="urgent">Mendesak (≤ 3 hari)</button>
+              <button data-f="high">Prioritas Tinggi</button>
+            </div>
+            <div class="inner" id="list"></div>
+          </div>
+          <div class="panel side">
+            <div class="row">
+              <h2>Rencana Harian</h2>
+              <span class="tag" id="planCount">0 dari 0 Selesai</span>
+            </div>
+            <p>Masukan rencana belajar anda hari ini</p>
+            <div class="inner">
+              <input id="pName" placeholder="Nama materi/ matakuliah" />
+              <div class="row">
+                <input id="pMin" type="number" min="1" placeholder="Durasi (menit)" />
+                <button class="btn" id="pAdd">+ Tambah</button>
+              </div>
+              <div class="presets">
+                Preset:
+                <button>15</button>
+                <button>30</button>
+                <button>45</button>
+                <button>60</button>
+                <button>90</button>
+              </div>
+            </div>
+            <div id="plans"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

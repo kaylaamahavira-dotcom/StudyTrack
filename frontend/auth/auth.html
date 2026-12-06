@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>StudyTrack - Masuk</title>
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <div class="box" id="box">
+      <form class="pane login" id="fLogin">
+        <img class="auth-logo" src="../img/logo.png" alt="Logo StudyTrack" />
+        <h1>Sign In</h1>
+        <p>Gunakan username dan password untuk melakukan login</p>
+        <input name="u" placeholder="Username" required />
+        <input name="p" type="password" placeholder="Password" required />
+        <a href="#" id="toReset">Lupa Password?</a>
+        <button class="btn">Sign In</button>
+        <em class="msg"></em>
+      </form>
+      <form class="pane login hide" id="fReset">
+        <img class="auth-logo" src="../img/logo.png" alt="Logo StudyTrack" />
+        <h1>Reset Password</h1>
+        <p>Silahkan memasukan password baru untuk mengakses akun anda</p>
+        <input name="u" placeholder="Username" required />
+        <input name="e" type="email" placeholder="Email terdaftar" required />
+        <input name="p" type="password" placeholder="Password baru" required />
+        <button class="btn">Simpan Password</button>
+        <a href="#" id="toLogin">Kembali ke Sign In</a>
+        <em class="msg"></em>
+      </form>
+      <form class="pane reg" id="fReg">
+        <img class="auth-logo" src="../img/logo.png" alt="Logo StudyTrack" />
+        <h1>Buat Akun</h1>
+        <p>Silahkan membuat akun dengan mengisi data diri anda</p>
+        <input name="u" placeholder="Username" required />
+        <input name="e" type="email" placeholder="Email" required />
+        <input name="p" type="password" placeholder="Password" required />
+        <input name="t" placeholder="Nomor Telepon" />
+        <button class="btn">Sign Up</button>
+        <em class="msg"></em>
+      </form>
+      <div class="overlay">
+        <div class="ov ovL">
+          <h2>Halo, Teman!</h2>
+          <p>Sebelum memulai, silakan buat akun jika belum memilikinya</p>
+          <p>
+            Ketuk button dibawah ini untuk membuat akun anda
+            <svg
+              viewBox="0 0 24 24"
+              width="1em"
+              height="1em"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="vertical-align: -2px"
+            >
+              <path d="M12 4v16M6 14l6 6 6-6" />
+            </svg>
+          </p>
+          <button class="btn line" id="goReg">Sign Up</button>
+        </div>
+        <div class="ov ovR">
+          <h2>Selamat Datang, Kembali!</h2>
+          <p>Untuk menikmati Website kami, silakan masuk sesuai dengan data pribadi Anda</p>
+          <p>
+            Ketuk button dibawah ini untuk masuk ke akun anda
+            <svg
+              viewBox="0 0 24 24"
+              width="1em"
+              height="1em"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="vertical-align: -2px"
+            >
+              <path d="M12 4v16M6 14l6 6 6-6" />
+            </svg>
+          </p>
+          <button class="btn line" id="goLogin">Sign In</button>
+        </div>
+      </div>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

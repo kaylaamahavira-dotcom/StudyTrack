@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="../img/logo.png" />
+    <title>Statistik - StudyTrack</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="stats.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="side"></aside>
+      <main>
+        <div
+          id="top"
+          data-title="Statistik"
+          data-sub="Pantau progres tugas anda menggunakan chart yang tersedia pada web ini"
+        ></div>
+        <section class="cards">
+          <div class="card">
+            <i data-ic="file"></i>
+            <b>Total Tugas</b>
+            <h3 id="sTotal">0</h3>
+            <small>Total semua tugas anda</small>
+          </div>
+          <div class="card">
+            <i data-ic="clock"></i>
+            <b>Belum Selesai</b>
+            <h3 id="sOpen">0</h3>
+            <small>Tugas yang belum diselsaikan</small>
+          </div>
+          <div class="card">
+            <i data-ic="check"></i>
+            <b>Sudah Selesai</b>
+            <h3 id="sDone">0</h3>
+            <small>Tugas yang sudah diselesaikan</small>
+          </div>
+          <div class="card">
+            <i data-ic="alarm"></i>
+            <b>Jam Belajar Minggu Ini</b>
+            <h3 id="sHours">0 Jam</h3>
+            <small>Dari aktivitas rencana harian</small>
+          </div>
+        </section>
+        <section class="two">
+          <div class="panel">
+            <h2 class="c">
+              Rata - Rata Jam Belajar
+              <br />
+              Minggu Ini
+            </h2>
+            <div class="chart" id="chart"></div>
+          </div>
+          <div class="col">
+            <div class="panel donutbox">
+              <div class="donut" id="donut"></div>
+              <div id="legend"></div>
+            </div>
+            <div class="panel">
+              <h2>Progres Tugas Selesai</h2>
+              <h1 id="pct">0%</h1>
+              <div class="bar"><span id="pbar"></span></div>
+              <p id="pmsg"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="stats.js"></script>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+/* ==========================================================================
+   StudyTrack - Fitur Dashboard Admin (fitur/admin/admin.css)
+   Khusus fitur Dashboard Admin: Stat Cards Platform, Dua Kolom Seimbang,
+   Distribusi Prioritas Global, dan Ranking Pengguna Paling Produktif.
+   ========================================================================== */
+
+/* --- Ringkasan Stat Cards Admin --- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.card {
+  background: #c7d9e5;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card i {
+  font-style: normal;
+  background: #e9eef2;
+  color: #2e4057;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.card b {
+  font-size: 13px;
+  color: #2e4057;
+}
+
+.card h3 {
+  margin: 2px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.card small {
+  font-size: 11px;
+  color: #3d5568;
+}
+
+.bar {
+  height: 6px;
+  background: #f4efea;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #5a7d94;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* --- Layout 2 Kolom Seimbang --- */
+.two.eq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+
+.panel {
+  background: #c7d9e5;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #2e4057;
+}
+
+/* --- Distribusi Prioritas --- */
+.pr {
+  display: grid;
+  grid-template-columns: 80px 1fr 36px;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  margin: 8px 0;
+  font-weight: 600;
+  color: #2e4057;
+}
+
+.pr .bar {
+  height: 8px;
+  background: #f4efea;
+  border-radius: 4px;
+}
+
+.pr .bar span {
+  background: var(--c);
+}
+
+/* --- Peringkat Pengguna Teraktif --- */
+.rk {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f4efea;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2e4057;
+}
+
+.rk span:last-child {
+  color: #3d5568;
+  font-size: 12px;
+}
+
+/* --- Responsif --- */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .two.eq {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
